@@ -23,8 +23,8 @@ Original file preserved in `data/raw/` and never modified.
 
 ## 3. Category observations
 - Company response to consumer has 5 values. "Closed" (8 records) is distinct from the other "Closed with..." values and was kept separate.
-- Submitted via has 7 values. "Referral" (10,766) and "Web Referral" (90) were kept separate (pending data dictionary check).
-- Product has 9 values; Student loan is very small (39 records).
+- Submitted via: the data dictionary gives no definitions for individual channels. "Referral" (10,766) and "Web Referral" (90) are kept as separate categories because merging them would be an unsupported assumption.
+- Per the data dictionary, Issue values depend on Product, so product-by-issue comparisons contain structurally impossible combinations.
 
 ## 4. Derived fields
 year, month, quarter, year_month (from Date submitted); forwarding_days = Date received - Date submitted (CFPB forwarding interval, not company response time); timely_status; timely_valid.
