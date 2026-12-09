@@ -5,7 +5,7 @@ Exploratory data analysis and statistical testing of 62,516 consumer complaints 
 **Programme:** AnalystLab Africa, Experience Lab Internship Programme, Week 4
 **Track:** Data Science
 **Project:** Consumer Complaint Trends and Response Intelligence Platform
-**Author:** [Your name]
+**Author:** Joel Nzau Kaloki
 
 > **Responsible-use note.** A complaint is an issue reported by a consumer. It does not by itself establish misconduct or prove that the company broke any regulation. Recorded company responses are labels in the dataset, not proof that a complaint was resolved to the consumer's satisfaction.
 
@@ -81,7 +81,7 @@ bofa-complaints-analysis/
 Requires Python 3.10 or later (developed with Python 3.14 and pandas 3.1).
 
 ```bash
-git clone https://github.com/joenzau41-png/bofa-complaints-analysis.git
+git clone https://github.com/joenzau41-png/bofa-complaints-analysis
 cd bofa-complaints-analysis
 
 python -m venv .venv
@@ -165,8 +165,51 @@ See [`reports/analytical_report.md`](reports/analytical_report.md) for the full 
 
 ## 9. Contribution and collaboration
 
-[Describe your contribution, how your work supports the other tracks (Analytics, Machine Learning, Generative AI, Project Management) and any feedback-driven revisions.]
+**My role.** I completed the Data Science track individually: data inspection and
+cleaning, exploratory analysis, hypothesis testing, interpretation and the written
+report. All code, documentation and findings in this repository are my own work.
 
+**What I produced.**
+- A cleaned, reproducible dataset (`data/processed/consumer_complaints_clean.csv`)
+  built by `02_data_cleaning.ipynb` from the untouched raw file.
+- A data-quality log documenting every cleaning decision and the reasoning behind it.
+- Four research questions tested with appropriate statistical methods, with effect
+  sizes and stated limitations.
+- An analytical report and a README so that a reviewer can reproduce the results.
+
+**How my work supports the other tracks.**
+- *Data Analytics (dashboard):* the cleaned dataset, the added year, month, quarter and
+  forwarding-interval fields, and the KPI definitions used here (timely rate calculated
+  only over Yes/No records with In-progress reported separately; forwarding interval as
+  CFPB processing time) can be reused so dashboard figures match mine.
+  Verified benchmarks: 62,516 complaints, 96.06% timely rate, mean forwarding interval
+  1.22 days.
+- *Machine Learning (forecasting):* the monthly trend analysis shows that 2017 and 2023
+  are partial years and August 2023 is a partial month, that the series dips in early
+  2019 and rises afterwards, and that July 2023 is an unusual spike. These need to be
+  handled when building forecasts.
+- *Generative AI (assistant):* the data dictionary findings, KPI definitions and
+  documented limitations (no narratives, responses are labels not outcomes) can be used
+  as grounding and as a source of validated answers for testing the assistant.
+- *Project Management:* the data-quality log gives concrete evidence for the risk
+  register items on incomplete records, date calculations and misinterpretation of
+  company responses.
+
+**Collaboration evidence.** [Describe what actually happened: for example, which
+teammates you shared the cleaned dataset or definitions with, how you agreed on shared
+definitions, any meetings or messages. If you did not collaborate directly, say so
+plainly rather than overstating it.]
+
+**Revisions.** During the analysis I changed my approach as the evidence required:
+- I split the blank "Company public response" label into "Pending (in progress)" and
+  "Not recorded" after finding that 1,550 of the 2,175 blanks fall in 2023 and that
+  all 1,494 In-progress complaints are from 2023.
+- I compared years by complaints per month after finding that 2017 and 2023 are partial
+  years.
+- I grouped small loan products before the chi-square test so the expected-count
+  assumption was met.
+- [Add any revisions you made after mentor or peer feedback, with the date and what
+  changed.]
 ---
 
 ## 10. Source and attribution
